@@ -1,0 +1,60 @@
+.nav-rail {scrollbar-width:none;overflow-x:hidden;container:rail / size}
+.nav-rail > div {width:100%;flex-shrink:0;padding:5px 0;border:0}
+.nav-rail > div::before {content:"";display:block;height:1px;width:24px;margin:0 auto 5px;background:var(--color-line)}
+.nav-rail button[aria-label] {
+  display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;
+  margin:1px auto;padding:0;border:none;border-radius:7px;color:var(--color-dim);background:transparent;
+}
+.nav-rail button > span:first-child {display:contents}
+.nav-rail button > span.num,.nav-rail button .truncate {display:none}
+.nav-rail button[aria-label]:hover {color:var(--color-ink);background:var(--color-hover)}
+.nav-rail button[aria-current=page] {color:var(--color-ink);background:var(--color-accent-soft)}
+.nav-rail button[aria-current=page]:hover {background:color-mix(in srgb,var(--color-accent) 30%,var(--color-panel))}
+.rail-label {
+  position:fixed;transform:translateY(-50%);z-index:32;pointer-events:none;
+  white-space:nowrap;color:var(--color-ink);font-size:12px;font-weight:500;
+  border-radius:5px;border:1px solid var(--color-line-strong);background:var(--color-raised);
+  padding:5px 9px;box-shadow:0 3px 12px #0004;
+}
+@container rail (height < 650px) {
+  .nav-rail button[aria-label] {height:clamp(26px,5.6cqh,34px);margin-block:0}
+  .nav-rail > div {padding-block:2px}
+  .nav-rail > div::before {margin-bottom:2px}
+}
+.layout-switch {display:flex;border-radius:7px;background:var(--color-bg);padding:2px;border:1px solid var(--color-line);gap:2px}
+.layout-switch .btn {background:transparent;border-color:transparent;color:var(--color-dim);padding-inline:10px}
+.layout-switch .btn[aria-pressed=true] {color:var(--color-ink);background:var(--color-accent-soft);border-color:transparent}
+.sleeve-row {display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px;background:var(--color-panel);align-items:center}
+.sleeve-row .sleeve {grid-row:span 2}
+.sleeve-row .mt-2 {margin:0}
+.sleeve-row:hover,.layout-switch .btn:hover {background:var(--color-hover)}
+.deck-wrap {container:deck / size}
+.deck {display:grid;grid-template-columns:minmax(280px,42%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.deck-stage {display:grid;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:14px;padding:14px clamp(14px,2cqw,32px) 24px;background:var(--color-panel);border-right:1px solid var(--color-line)}
+.record-space {container-type:size;display:grid;place-items:center}
+.record-jacket{position:relative;aspect-ratio:1;isolation:isolate}
+.record-jacket>.record-disc{position:absolute;top:2%;width:96%;aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 4px 8px #0006);overflow:hidden;padding:0}
+.record-jacket>.jacket-front{position:relative;width:100%;height:100%;display:block;overflow:hidden;border-radius:3px;box-shadow:0 4px 20px #0006;background:var(--color-panel)}
+.record-jacket button:hover,.record-jacket button:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  .record-disc canvas{animation:spin-disc 6s linear infinite paused}
+  .record-disc[data-playing=true] canvas{animation-play-state:running}
+}
+@keyframes spin-disc {to{transform:rotate(360deg)}}
+.deck-row {position:absolute;width:100%;height:62px;display:flex;align-items:center;gap:10px;padding:0 14px 0 8px;border-bottom:1px solid var(--color-line)}
+.deck-row:hover {background:var(--color-hover)}
+.deck-row.is-current {box-shadow:inset 3px 0 var(--color-accent);background:color-mix(in srgb,var(--color-accent) 9%,var(--color-bg))}
+.deck-row.is-current .btn {color:var(--color-accent)}
+@container deck (width<620px) or (height<300px){
+  .deck {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .deck-stage {grid-template-columns:64px minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;padding:10px;gap:10px;border-bottom:1px solid var(--color-line)}
+  .deck-stage > div:first-child {display:none}
+  .deck-stage h2 {font-size:14px;line-height:1.3}
+  .deck-stage .record-space {height:62px}
+  .deck-stage > div:last-child {flex-direction:column;gap:4px}
+  .deck-stage .num {margin-top:3px}
+}
+@container deck (width<360px) or (height<210px){
+  .deck-stage {grid-template-columns:minmax(0,1fr) auto}
+  .deck-stage .record-space,.deck-stage .num,.deck-stage > div:last-child > button:last-child {display:none}
+}

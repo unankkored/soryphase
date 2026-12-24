@@ -1,0 +1,5 @@
+CREATE TABLE video_templates (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  draft TEXT NOT NULL
+);

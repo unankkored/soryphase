@@ -1,0 +1,21 @@
+/* Purple | base skin: Stereo */
+:root {
+  --color-bg: #100f19;
+  --color-panel: #191726;
+  --color-raised: #252236;
+  --color-hover: #333047;
+  --color-line: #38334f;
+  --color-line-strong: #554b72;
+  --color-ink: #f4efff;
+  --color-silver: #e2d8fc;
+  --color-dim: #b1aaca;
+  --color-faint: #9991b3;
+  --color-accent: #93e4df;
+  --color-on-accent: #0e1620;
+  --color-accent-soft: #204248;
+}
+.btn, .field { border-radius: 6px; }
+.btn:hover { border-color: #93e4df; }
+.studio-nav, .nav-rail { background-color: #151321; }
+[data-player] { border-color: #8f79bc; box-shadow: 0 -4px 16px #120c2133; }
+.label, .pref-title { color: #dcc6ff; letter-spacing: 1px; }

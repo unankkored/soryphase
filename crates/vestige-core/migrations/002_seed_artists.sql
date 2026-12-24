@@ -1,0 +1,1 @@
+-- Reserved legacy migration number. New libraries start without artist profiles.

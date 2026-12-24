@@ -1,0 +1,3 @@
+ALTER TABLE tracks ADD COLUMN cover_file_id TEXT REFERENCES files(id) ON DELETE SET NULL;
+ALTER TABLE tracks ADD COLUMN bpm_source TEXT;
+ALTER TABLE tracks ADD COLUMN key_source TEXT;

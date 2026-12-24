@@ -1,0 +1,30 @@
+.pin-art{flex:none;display:block;filter:drop-shadow(0 3px 3px #0006)}
+.pin-art.dormant{filter:grayscale(1);opacity:.46}
+.pin-case,.pin-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(164px,100%),1fr));gap:9px}
+.pin-case>button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:16px 10px 12px;border:1px solid var(--color-line);background:var(--color-panel);border-radius:8px}
+.pin-case>button:hover,.pin-case>button:focus-visible{background:var(--color-raised);border-color:var(--color-accent)}
+.pin-case>button>span{font-size:12px;color:var(--color-dim);line-height:1.35;margin-bottom:auto}
+.pin-case>button>small:first-child{position:absolute;top:9px;right:10px;font-size:10px;letter-spacing:.1em}
+.pin-case progress{appearance:none;width:84%;height:3px;margin:6px 0 2px;border:0;background:transparent}
+.pin-case progress::-webkit-progress-bar,.studio-grid progress::-webkit-progress-bar{background:var(--color-line);border-radius:4px}
+.pin-case progress::-webkit-progress-value,.studio-grid progress::-webkit-progress-value{background:var(--color-accent);border-radius:4px}
+.studio-grid progress{appearance:none;height:4px}
+.pin-showcase{border-block:1px solid var(--color-line);padding:13px 0}
+.pin-strip{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pin-strip figure{display:flex;flex-direction:column;gap:5px;align-items:center;font-size:12px;min-width:96px;margin:8px 0}
+.pin-picker .btn{display:flex;align-items:center;gap:8px;height:auto;justify-content:flex-start;padding:5px}
+.pin-popup{position:fixed;z-index:120;right:20px;bottom:90px;display:flex;align-items:center;gap:12px;width:min(346px,90vw);border-radius:12px;border:1px solid #aea7ca64;padding:12px 14px;background:radial-gradient(circle at 13% 40%,#383144 0%,#1c1b23 44%,#14141b 100%);box-shadow:0 10px 36px #0007;color:#f9f6ff}
+.pin-popup>div{flex:1;line-height:1.45}
+.pin-popup strong{font-size:16px}
+.pin-popup small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#d4c8ff}
+.pin-popup p{font-size:12px;color:#c6c2d1}
+.pin-popup button{padding:5px 8px;border-radius:5px;font-size:17px}
+.pin-popup button:hover{background:#ffffff1c}
+@media(prefers-reduced-motion:no-preference){
+  .pin-popup{animation:pin-arrive .27s ease-out}
+  .pin-popup svg.pin-art{animation:pin-turn .52s ease-out}
+  .pin-case .pin-art{transition:transform .2s ease}
+  .pin-case>button:hover .pin-art{transform:translateY(-3px) rotate(-5deg)}
+}
+@keyframes pin-arrive{from{opacity:0;transform:translateY(-12px)}}
+@keyframes pin-turn{from{transform:perspective(240px) rotateY(86deg) scale(.7)}}
